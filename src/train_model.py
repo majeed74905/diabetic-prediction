@@ -1,7 +1,13 @@
+from pathlib import Path
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
 import joblib
 from data_preprocessing import load_data, preprocess_data
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_PATH = BASE_DIR / "models" / "diabetes_model.pkl"
+SCALER_PATH = BASE_DIR / "models" / "scaler.pkl"
+
 
 def train_model():
     df = load_data()
@@ -18,9 +24,13 @@ def train_model():
     print(f"📊 Accuracy: {acc:.2f}")
     print(classification_report(y_test, y_pred))
 
+    # Ensure models directory exists
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+
     # Save model and scaler
-    joblib.dump(model, "../models/diabetes_model.pkl")
-    joblib.dump(scaler, "../models/scaler.pkl")
+    joblib.dump(model, MODEL_PATH)
+    joblib.dump(scaler, SCALER_PATH)
+
 
 if __name__ == "__main__":
     train_model()
