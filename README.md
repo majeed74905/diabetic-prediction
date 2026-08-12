@@ -3,7 +3,9 @@
 ![Python Version](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 ![Framework](https://img.shields.io/badge/framework-Flask%203.0%2B-green.svg)
 ![ML Library](https://img.shields.io/badge/ML-Scikit--Learn-orange.svg)
-![Deployment](https://img.shields.io/badge/deploy-Render-purple.svg)
+![Live App](https://img.shields.io/badge/Live%20Demo-Online-success.svg)
+
+> 🚀 **Live Production Deployment**: [https://diabetic-prediction-y2qs.onrender.com/](https://diabetic-prediction-y2qs.onrender.com/)
 
 GlucoGuard AI is a production-ready **Flask + Machine Learning Web Application** that predicts a patient's risk of diabetes based on key clinical metrics. Built with a trained **Logistic Regression** model and **StandardScaler** preprocessor, the application features a modern glassmorphic web UI, a REST API, health monitoring endpoints, and seamless deployment configuration for **Render**.
 
