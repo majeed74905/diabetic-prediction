@@ -22,6 +22,65 @@ GlucoGuard AI is a production-ready **Flask + Machine Learning Web Application**
 
 ---
 
+## 🔄 System Architecture & Request Flowchart
+
+The diagram below illustrates the end-to-end request flow using the **POST / Redirect / GET (PRG)** pattern to guarantee zero form resubmission loops and a clean page refresh (F5 / Ctrl+R) experience.
+
+```mermaid
+flowchart TD
+    A["User Visits Web App (GET /)"] --> B["Flask Server Renders Fresh Index Form"]
+    B --> C["User Inputs Clinical Metrics & Submits Form"]
+    C --> D["HTTP POST /predict Request"]
+    
+    D --> E{"Validate Form Data"}
+    E --"Invalid Numeric Input"--> F["Render Index Page with Error Alert"]
+    E --"Valid Inputs"--> G["Load Model & Scaler via pathlib"]
+    
+    G --> H["StandardScaler Transforms Input Features"]
+    H --> I["LogisticRegression Predicts Risk & Probability"]
+    I --> J["Store Prediction Payload in Flask Session"]
+    J --> K["HTTP 302 Redirect to /result"]
+    
+    K --> L["Browser Issues GET /result"]
+    L --> M["Flask Pops & Consumes Session Result Data"]
+    M --> N["Render Prediction Card & Check Again Button"]
+    
+    N -->|"F5 / Ctrl+R Refresh"| O["Browser Sends GET /result"]
+    O --> P{"Check Flask Session"}
+    P --"Session Popped (Empty)"--> Q["302 Redirect to GET /"]
+    Q --> B
+    
+    N -->|"Click Check Again"| Q
+```
+
+---
+
+## 📊 Dataset & Machine Learning Pipeline Flowchart
+
+The flowchart below demonstrates data ingestion from `data/diabetes.csv`, preprocessing, feature scaling, model training, and binary model serialization.
+
+```mermaid
+flowchart LR
+    subgraph Data Layer
+        A1["PIMA Indians Dataset (data/diabetes.csv)"] --> A2["Extract Features X (8 Features) & Target y (Outcome)"]
+        A2 --> A3["Train/Test Split (80% Train, 20% Test)"]
+    end
+
+    subgraph Feature Engineering & Scaling
+        A3 --> B1["Fit StandardScaler on Training Data"]
+        B1 --> B2["Scale Training & Testing Sets"]
+        B1 --> B3["Export Scaler Picked to models/scaler.pkl"]
+    end
+
+    subgraph Model Training & Evaluation
+        B2 --> C1["Train Logistic Regression Classifier (max_iter=200)"]
+        C1 --> C2["Evaluate Model Accuracy & Classification Report"]
+        C1 --> C3["Export Trained Model to models/diabetes_model.pkl"]
+    end
+```
+
+---
+
 ## 📁 Project Directory Structure
 
 ```text
@@ -32,7 +91,7 @@ diabetic-prediction/
 ├── runtime.txt                 # Python runtime version specifier for Render (python-3.11.9)
 ├── .env.example                # Template for environment variable configurations
 ├── .gitignore                  # Git exclusion rules for temporary files & virtual environments
-├── README.md                   # Complete project documentation
+├── README.md                   # Complete project documentation with Mermaid flowcharts
 ├── models/
 │   ├── diabetes_model.pkl      # Trained Logistic Regression classification model
 │   └── scaler.pkl              # Fitted StandardScaler preprocessing object
